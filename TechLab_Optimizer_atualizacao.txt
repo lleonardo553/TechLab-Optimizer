@@ -1,0 +1,42 @@
+TECHLAB OPTIMIZER — CONFIGURAÇÃO DE ATUALIZAÇÃO
+Formato: TXT simples (UTF-8)
+Hospedagem: GitHub, acessível pelo link RAW
+
+INSTRUÇÕES
+1. O aplicativo deve consultar periodicamente o arquivo TXT publicado no GitHub Raw.
+2. O TXT informa o nome do aplicativo, a versão mais recente e o link direto do APK.
+3. Comparar a versão publicada no TXT com a versão instalada no dispositivo.
+4. Se a versão remota for superior, mostrar uma notificação/tela de atualização com versão atual, nova versão e botão "Baixar atualização".
+5. Ao tocar no botão, baixar o APK pelo link informado no campo APK_URL.
+6. Validar o download e solicitar a instalação por meio do instalador oficial do Android.
+7. Não tentar desinstalar silenciosamente a versão antiga.
+8. Para atualizar sem perder dados, manter o mesmo applicationId/pacote e assinar todas as versões com a mesma chave. Nesse caso, o Android instala a atualização por cima da versão existente.
+9. Se a assinatura ou o identificador do pacote forem diferentes, o Android poderá exigir a remoção manual da versão antiga. Avisar o usuário que desinstalar pode apagar os dados locais do aplicativo.
+10. Nunca instalar APK sem confirmação do usuário. Não baixar nem executar arquivos de URLs diferentes do campo APK_URL.
+
+FORMATO DO ARQUIVO
+APP_NAME=TechLab Optimizer
+PACKAGE_ID=br.com.leonardo.techlaboptimizer
+LATEST_VERSION=1.0
+VERSION_CODE=1
+RELEASE_DATE=2026-12-06
+APK_URL=https://github.com/SEU_USUARIO/SEU_REPOSITORIO/releases/download/v1.0/TechLab-Optimizer-1.0.apk
+RELEASE_NOTES=Versao inicial do TechLab Optimizer.
+
+REGRAS DE IMPLEMENTAÇÃO
+- O endereço RAW deste arquivo deve ficar configurado no aplicativo como URL de atualização.
+- Usar HTTPS.
+- Ler e interpretar as chaves acima, ignorando linhas vazias e comentários iniciados por #.
+- VERSION_CODE deve ser um número inteiro crescente em cada lançamento. Comparar VERSION_CODE, não apenas o texto da versão.
+- Se não houver internet, manter o aplicativo funcionando normalmente e informar que não foi possível verificar atualizações.
+- Se o TXT estiver indisponível ou malformado, não interromper o aplicativo.
+- Validar nome do pacote, versão, código da versão e URL antes de oferecer a atualização.
+- O APK baixado deve ser conferido antes de abrir o instalador.
+- Exibir tamanho do arquivo, progresso do download e mensagens de erro.
+- O aplicativo deve usar o mecanismo oficial de instalação do Android, respeitando a autorização para instalar apps desconhecidos quando aplicável.
+- Não usar permissões de instalação silenciosa, root ou métodos que contornem as proteções do Android.
+
+IMPORTANTE SOBRE A ATUALIZAÇÃO
+Preferencialmente, publicar cada nova versão assinada com a mesma chave de assinatura da versão anterior e mantendo o mesmo PACKAGE_ID. Assim, o Android poderá atualizar o aplicativo sem exigir desinstalação e sem apagar seus dados.
+
+Se não for possível manter a mesma assinatura, orientar o usuário a desinstalar manualmente a versão antiga antes de instalar a nova. Alertar que isso pode apagar configurações e dados locais.
